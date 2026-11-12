@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Autos</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+
+    <div class="p-6">
+        <h1 class="text-3xl font-bold text-center mb-6">GESTIÓN DE AUTOS</h1>
+
+        {% with mesajes= get_flashed_messages() %}
+            {% if mesajes %}
+                {% for msj in mesajes %}
+                    <div class="alert alert-success mb-4">{{ msj }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- FORMULARIO -->
+        <form action="/guardar" method="POST" class="flex gap-2 mb-6">
+            <input type="text" name="txtMarca" placeholder="Escribe la marca" class="input">
+            <input type="text" name="txtModelo" placeholder="Escribe el modelo" class="input">
+            <input type="number" name="txtAnio" placeholder="Escribe el año" class="input">
+            <input type="text" name="txtColor" placeholder="Escribe el color" class="input">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+        </form>
+
+        <table class="table table-zebra">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Año</th>
+                    <th>Color</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for auto in listAutos %}
+                <tr>
+                    <td>{{auto.0}}</td>
+                    <td>{{auto.1}}</td>
+                    <td>{{auto.2}}</td>
+                    <td>{{auto.3}}</td>
+                    <td>{{auto.4}}</td>
+                    <td>
+                        <a href="/editar/{{auto.0}}" class="btn btn-warning btn-sm">Editar</a>
+                        <a href="/eliminar/{{auto.0}}" class="btn btn-error btn-sm">Eliminar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
