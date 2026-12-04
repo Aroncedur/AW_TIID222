@@ -1,0 +1,33 @@
+{% extends "panel.html" %}
+{% block title %}Editar auto{% endblock %}
+{% block encabezado %}Editar auto{% endblock %}
+
+{% block contenido %}
+<div class="card bg-base-100 border border-base-300 max-w-md">
+    <div class="card-body">
+        <form action="/autos/actualizar/{{ Auto.0 }}" method="POST">
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Marca</label>
+                <input type="text" name="txtMarca" value="{{ Auto.1 }}" class="input w-full" required>
+            </fieldset>
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Modelo</label>
+                <input type="text" name="txtModelo" value="{{ Auto.2 }}" class="input w-full" required>
+            </fieldset>
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Año</label>
+                <input type="number" name="txtAnio" value="{{ Auto.3 }}" min="1900" max="2100" class="input w-full" required>
+            </fieldset>
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Color</label>
+                <input type="text" name="txtColor" value="{{ Auto.4 }}" class="input w-full" required>
+            </fieldset>
+
+            <div class="flex gap-2 mt-4">
+                <button type="submit" class="btn btn-primary">Actualizar</button>
+                <a href="{{ url_for('usuario') }}" class="btn">Regresar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

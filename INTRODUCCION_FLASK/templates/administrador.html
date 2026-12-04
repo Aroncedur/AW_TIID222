@@ -1,11 +1,82 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Administrador</title>
-</head>
-<body>
-    Este es el dashboard de Administrador
-</body>
-</html>
+{% extends "panel.html" %}
+{% block title %}Usuarios{% endblock %}
+{% block encabezado %}Gestión de usuarios{% endblock %}
+
+{% block contenido %}
+<!-- FORMULARIO NUEVO USUARIO -->
+<div class="card bg-base-100 border border-base-300 mb-6">
+    <div class="card-body">
+        <h2 class="font-semibold">Agregar usuario</h2>
+        <form action="{{ url_for('crear_usuario') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-3">
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Nombre(s)</label>
+                <input type="text" name="nombre" class="input w-full" required>
+            </fieldset>
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Apellido paterno</label>
+                <input type="text" name="apellido_p" class="input w-full" required>
+            </fieldset>
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Apellido materno</label>
+                <input type="text" name="apellido_m" class="input w-full" required>
+            </fieldset>
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Correo</label>
+                <input type="email" name="correo" class="input w-full" required>
+            </fieldset>
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Contraseña</label>
+                <input type="password" name="password" class="input w-full" required>
+            </fieldset>
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Rol</label>
+                <select name="id_rol" class="select w-full" required>
+                    {% for rol in roles %}
+                    <option value="{{ rol.0 }}" {{ 'selected' if rol.1 == 'Usuario' }}>{{ rol.1 }}</option>
+                    {% endfor %}
+                </select>
+            </fieldset>
+            <div class="mt-3">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- TABLA DE USUARIOS -->
+<div class="card bg-base-100 border border-base-300">
+    <div class="card-body">
+        <h2 class="font-semibold">Usuarios registrados</h2>
+
+        <div class="overflow-x-auto">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Nombre</th>
+                        <th>Correo</th>
+                        <th>Rol</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in listUsuarios %}
+                    <tr>
+                        <td>{{ u.0 }}</td>
+                        <td>{{ u.1 }} {{ u.2 }} {{ u.3 }}{% if u.0 == session.id_usuario %} <span class="text-base-content/60">(tú)</span>{% endif %}</td>
+                        <td>{{ u.4 }}</td>
+                        <td>{{ u.5 }}</td>
+                        <td class="text-right whitespace-nowrap">
+                            <a href="{{ url_for('editar_usuario', id=u.0) }}" class="btn btn-sm">Editar</a>
+                            {% if u.0 != session.id_usuario %}
+                            <a href="{{ url_for('eliminar_usuario', id=u.0) }}" class="btn btn-sm btn-error btn-outline">Eliminar</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,50 +1,61 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro</title>
-</head>
-<body>
-    <div>
-        <h1>REGISTRO</h1>
+{% extends "base.html" %}
+{% block title %}Registro{% endblock %}
 
-        {% if error %}
-        <p style="color:red;">{{ error }}</p>
-        {% endif %}
+{% block body %}
+<div class="min-h-screen flex items-center justify-center p-4">
+    <div class="card bg-base-100 w-full max-w-md border border-base-300">
+        <div class="card-body">
+            <h1 class="text-xl font-bold mb-2">Registro</h1>
 
-        <form action="/registro" method="post">
-            <label>Nombre(s):</label>
-            <input type="text" name="nombre" required>
-            <br><br>
+            {% if error %}
+            <div role="alert" class="alert alert-error alert-soft">
+                <span>{{ error }}</span>
+            </div>
+            {% endif %}
 
-            <label>Apellido Paterno:</label>
-            <input type="text" name="apellido_p" required>
-            <br><br>
+            <form action="/registro" method="post">
+                <fieldset class="fieldset">
+                    <label class="fieldset-legend">Nombre(s)</label>
+                    <input type="text" name="nombre" class="input w-full" required>
+                </fieldset>
 
-            <label>Apellido Materno:</label>
-            <input type="text" name="apellido_m" required>
-            <br><br>
+                <div class="grid grid-cols-2 gap-3">
+                    <fieldset class="fieldset">
+                        <label class="fieldset-legend">Apellido paterno</label>
+                        <input type="text" name="apellido_p" class="input w-full" required>
+                    </fieldset>
+                    <fieldset class="fieldset">
+                        <label class="fieldset-legend">Apellido materno</label>
+                        <input type="text" name="apellido_m" class="input w-full" required>
+                    </fieldset>
+                </div>
 
-            <label>Correo:</label>
-            <input type="email" name="correo" required>
-            <br><br>
+                <fieldset class="fieldset">
+                    <label class="fieldset-legend">Correo</label>
+                    <input type="email" name="correo" class="input w-full" required>
+                </fieldset>
 
-            <label>Contraseña:</label>
-            <input type="password" name="password_hash" required>
-            <br><br>
+                <fieldset class="fieldset">
+                    <label class="fieldset-legend">Contraseña</label>
+                    <input type="password" name="password_hash" class="input w-full" required>
+                </fieldset>
 
-            <label for="id_rol">TIPO DE USUARIO</label>
-            <select name="id_rol" id="id_rol" required>
-                <option value="1">Administrador</option>
-                <option value="2">Usuario</option>
-            </select>
+                <fieldset class="fieldset">
+                    <label class="fieldset-legend" for="id_rol">Tipo de usuario</label>
+                    <select name="id_rol" id="id_rol" class="select w-full" required>
+                        {% for rol in roles %}
+                        <option value="{{ rol.0 }}" {{ 'selected' if rol.1 == 'Usuario' }}>{{ rol.1 }}</option>
+                        {% endfor %}
+                    </select>
+                </fieldset>
 
-            <br><br>
-            <button type="submit">Registrarse</button>
-        </form>
+                <button type="submit" class="btn btn-primary w-full mt-4">Registrarse</button>
+            </form>
 
-        <p><a href="{{ url_for('home') }}">Regresar al login</a></p>
+            <p class="text-sm mt-2">
+                <a href="{{ url_for('home') }}" class="text-primary">Regresar al login</a>
+            </p>
+        </div>
     </div>
-</body>
-</html>
+</div>
+{% endblock %}

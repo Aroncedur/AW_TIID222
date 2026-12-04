@@ -1,0 +1,49 @@
+{% extends "panel.html" %}
+{% block title %}Editar usuario{% endblock %}
+{% block encabezado %}Editar usuario{% endblock %}
+
+{% block contenido %}
+<div class="card bg-base-100 border border-base-300 max-w-md">
+    <div class="card-body">
+        <form action="{{ url_for('actualizar_usuario', id=Usuario.0) }}" method="POST">
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Nombre(s)</label>
+                <input type="text" name="nombre" value="{{ Usuario.1 }}" class="input w-full" required>
+            </fieldset>
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Apellido paterno</label>
+                <input type="text" name="apellido_p" value="{{ Usuario.2 }}" class="input w-full" required>
+            </fieldset>
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Apellido materno</label>
+                <input type="text" name="apellido_m" value="{{ Usuario.3 }}" class="input w-full" required>
+            </fieldset>
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Correo</label>
+                <input type="email" name="correo" value="{{ Usuario.4 }}" class="input w-full" required>
+            </fieldset>
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Rol</label>
+                <select name="id_rol" class="select w-full" {{ 'disabled' if Usuario.0 == session.id_usuario }}>
+                    {% for rol in roles %}
+                    <option value="{{ rol.0 }}" {{ 'selected' if rol.0 == Usuario.5 }}>{{ rol.1 }}</option>
+                    {% endfor %}
+                </select>
+                {% if Usuario.0 == session.id_usuario %}
+                <input type="hidden" name="id_rol" value="{{ Usuario.5 }}">
+                <p class="label">No puedes cambiar tu propio rol</p>
+                {% endif %}
+            </fieldset>
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Nueva contraseña</label>
+                <input type="password" name="password" class="input w-full" placeholder="Dejar vacío para no cambiarla">
+            </fieldset>
+
+            <div class="flex gap-2 mt-4">
+                <button type="submit" class="btn btn-primary">Actualizar</button>
+                <a href="{{ url_for('admin') }}" class="btn">Regresar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

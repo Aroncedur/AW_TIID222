@@ -1,0 +1,22 @@
+{% extends "panel.html" %}
+{% block title %}Eliminar usuario{% endblock %}
+{% block encabezado %}Eliminar usuario{% endblock %}
+
+{% block contenido %}
+<div class="card bg-base-100 border border-base-300 max-w-md">
+    <div class="card-body">
+        <p>¿Seguro que quieres eliminar este usuario?</p>
+
+        <table class="table table-sm my-2">
+            <tr><th>Nombre</th><td>{{ Usuario.1 }} {{ Usuario.2 }} {{ Usuario.3 }}</td></tr>
+            <tr><th>Correo</th><td>{{ Usuario.4 }}</td></tr>
+            <tr><th>Rol</th><td>{{ Usuario.5 }}</td></tr>
+        </table>
+
+        <form action="{{ url_for('eliminar_usuario', id=Usuario.0) }}" method="POST" class="flex gap-2">
+            <button type="submit" class="btn btn-error" onclick="return confirm('¿Seguro que deseas eliminar este usuario?')">Eliminar</button>
+            <a href="{{ url_for('admin') }}" class="btn">Regresar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

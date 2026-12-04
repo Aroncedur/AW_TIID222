@@ -1,11 +1,72 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Usuarios</title>
-</head>
-<body>
-    Este es el dashboard de Usuarios
-</body>
-</html>PS C:\Users\aaron\OneDrive\Desktop\AW\INTRODUCCION_FLASK>
+{% extends "panel.html" %}
+{% block title %}Autos{% endblock %}
+{% block encabezado %}Gestión de autos{% endblock %}
+
+{% block contenido %}
+<!-- FORMULARIO -->
+<div class="card bg-base-100 border border-base-300 mb-6">
+    <div class="card-body">
+        <h2 class="font-semibold">Agregar auto</h2>
+        <form action="/autos/guardar" method="POST" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3 items-end">
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Marca</label>
+                <input type="text" name="txtMarca" class="input w-full" required>
+            </fieldset>
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Modelo</label>
+                <input type="text" name="txtModelo" class="input w-full" required>
+            </fieldset>
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Año</label>
+                <input type="number" name="txtAnio" min="1900" max="2100" class="input w-full" required>
+            </fieldset>
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Color</label>
+                <input type="text" name="txtColor" class="input w-full" required>
+            </fieldset>
+            <button type="submit" class="btn btn-primary mb-1">Guardar</button>
+        </form>
+    </div>
+</div>
+
+<!-- TABLA -->
+<div class="card bg-base-100 border border-base-300">
+    <div class="card-body">
+        <h2 class="font-semibold">Autos registrados ({{ listAutos|length }})</h2>
+
+        {% if listAutos %}
+        <div class="overflow-x-auto">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Marca</th>
+                        <th>Modelo</th>
+                        <th>Año</th>
+                        <th>Color</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for auto in listAutos %}
+                    <tr>
+                        <td>{{ auto.0 }}</td>
+                        <td>{{ auto.1 }}</td>
+                        <td>{{ auto.2 }}</td>
+                        <td>{{ auto.3 }}</td>
+                        <td>{{ auto.4 }}</td>
+                        <td class="text-right whitespace-nowrap">
+                            <a href="/autos/editar/{{ auto.0 }}" class="btn btn-sm">Editar</a>
+                            <a href="/autos/eliminar/{{ auto.0 }}" class="btn btn-sm btn-error btn-outline">Eliminar</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-base-content/60">No hay autos registrados.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

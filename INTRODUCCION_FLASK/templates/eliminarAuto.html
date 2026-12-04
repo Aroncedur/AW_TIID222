@@ -1,0 +1,44 @@
+{% extends "panel.html" %}
+{% block title %}Eliminar auto{% endblock %}
+{% block encabezado %}Eliminar auto{% endblock %}
+
+{% block contenido %}
+<div class="card bg-base-100 border border-base-300 max-w-md">
+    <div class="card-body">
+        <p>¿Seguro que quieres eliminar este auto?</p>
+
+        <form action="/autos/eliminar/{{ Auto.0 }}" method="POST">
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Marca</label>
+                <input type="text" name="txtMarca" value="{{ Auto.1 }}" class="input w-full" readonly>
+            </fieldset>
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Modelo</label>
+                <input type="text" name="txtModelo" value="{{ Auto.2 }}" class="input w-full" readonly>
+            </fieldset>
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Año</label>
+                <input type="number" name="txtAnio" value="{{ Auto.3 }}" class="input w-full" readonly>
+            </fieldset>
+            <fieldset class="fieldset">
+                <label class="fieldset-legend">Color</label>
+                <input type="text" name="txtColor" value="{{ Auto.4 }}" class="input w-full" readonly>
+            </fieldset>
+
+            <div class="flex gap-2 mt-4">
+                <button type="submit" class="btn btn-error" onclick="return Eliminar()">Eliminar</button>
+                <button type="button" class="btn" onclick="Regresar()">Regresar</button>
+            </div>
+        </form>
+
+        <script>
+            function Eliminar(){
+                return confirm("¿Estás seguro de que deseas eliminar este auto?");
+            }
+            function Regresar(){
+                window.location.href = "{{ url_for('usuario') }}";
+            }
+        </script>
+    </div>
+</div>
+{% endblock %}
